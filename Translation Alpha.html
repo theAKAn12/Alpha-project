@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traduction Alpha-mr</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        body {
+            background-color: #d8e2eb;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 950px;
+        }
+
+        /* Header Style */
+        .header-bar {
+            background-color: #c0c0c0;
+            border: 3px solid #000;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            padding: 10px 30px;
+            margin-bottom: 30px;
+            box-sizing: border-box;
+        }
+
+        .logo {
+            position: relative;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .m-circle {
+            background: #fff;
+            border: 2px solid #000;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            color: red;
+            font-size: 24px;
+        }
+
+        .ar-circle {
+            background: #f3e5ab;
+            border: 2px solid #000;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .title { color: red; font-size: 24px; flex-grow: 1; margin: 0 15px; }
+        .title span { color: #333; font-style: italic; font-weight: normal; font-size: 18px; }
+        .title-ar { color: red; font-size: 28px; direction: rtl; margin: 0; }
+
+        /* Zone de traduction */
+        .translate-wrapper {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        /* Flèches d'échange */
+        .exchange-btn {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            transition: transform 0.2s;
+            padding: 5px;
+        }
+        .exchange-btn:active { transform: scale(0.9); }
+        .exchange-btn i { color: red; font-size: 20px; }
+
+        .translate-box {
+            background: #fff;
+            border: 3px solid #000;
+            border-radius: 20px;
+            width: 400px;
+            overflow: hidden;
+            box-shadow: 5px 5px 0px rgba(0,0,0,0.1);
+        }
+
+        .box-header {
+            background: #c0c0c0;
+            border-bottom: 3px solid #000;
+            padding: 8px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .box-header select {
+            background: transparent;
+            border: none;
+            font-size: 22px;
+            color: #d94c4c;
+            font-weight: bold;
+            appearance: none;
+            cursor: pointer;
+            width: 100%;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .arrow-icon { color: red; pointer-events: none; position: absolute; right: 15px; }
+
+        textarea {
+            width: 100%;
+            height: 250px;
+            border: none;
+            padding: 20px;
+            font-size: 24px;
+            resize: none;
+            outline: none;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        .box-footer {
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-audio {
+            background: #00aeef;
+            border: none;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+        }
+
+        .btn-copy {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="header-bar">
+            <div class="logo">
+                <div class="m-circle">M</div>
+                <div class="ar-circle">م</div>
+            </div>
+            <h1 class="title">Traduction <span>Alpha-mr</span></h1>
+            <h1 class="title-ar">المترجم ألفا</h1>
+        </header>
+
+        <div class="translate-wrapper">
+            
+            <div class="translate-box">
+                <div class="box-header">
+                    <select id="lang-from"></select>
+                    <i class="fa-solid fa-caret-down arrow-icon"></i>
+                </div>
+                <textarea id="text-from" placeholder="Enter..."></textarea>
+                <div class="box-footer">
+                    <button class="btn-audio" id="speak-from"></button>
+                    <button class="btn-copy" id="copy-from"><i class="fa-regular fa-copy"></i></button>
+                </div>
+            </div>
+
+            <div class="exchange-btn" id="exchange-lang">
+                <i class="fa-solid fa-arrow-left"></i>
+                <i class="fa-solid fa-arrow-right"></i>
+            </div>
+
+            <div class="translate-box">
+                <div class="box-header">
+                    <select id="lang-to"></select>
+                    <i class="fa-solid fa-caret-down arrow-icon"></i>
+                </div>
+                <textarea id="text-to" placeholder="Enter..." readonly></textarea>
+                <div class="box-footer">
+                    <button class="btn-audio" id="speak-to"></button>
+                    <button class="btn-copy" id="copy-to"><i class="fa-regular fa-copy"></i></button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const countries = {
+            "ar-SA": "Arabic",
+            "en-GB": "English",
+            "fr-FR": "French",
+            "es-ES": "Spanish",
+            "de-DE": "German",
+            "it-IT": "Italian",
+            "tr-TR": "Turkish",
+            "ko-KR": "Korean",
+            "ja-JP": "Japanese"
+        };
+
+        const selectTag = document.querySelectorAll("select"),
+              fromText = document.querySelector("#text-from"),
+              toText = document.querySelector("#text-to"),
+              exchangeIcon = document.querySelector("#exchange-lang");
+
+        selectTag.forEach((tag, id) => {
+            for (let country_code in countries) {
+                let selected = id == 0 ? (country_code == "ar-SA" ? "selected" : "") : (country_code == "en-GB" ? "selected" : "");
+                let option = `<option value="${country_code}" ${selected}>${countries[country_code]}</option>`;
+                tag.insertAdjacentHTML("beforeend", option);
+            }
+        });
+
+        // Fonction de traduction
+        function translate() {
+            let text = fromText.value,
+                translateFrom = selectTag[0].value,
+                translateTo = selectTag[1].value;
+            
+            if (!text) {
+                toText.value = "";
+                return;
+            }
+
+            let apiUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${translateFrom}|${translateTo}`;
+            fetch(apiUrl).then(res => res.json()).then(data => {
+                toText.value = data.responseData.translatedText;
+            });
+        }
+
+        fromText.addEventListener("input", translate);
+
+        // --- EFFET DE CHANGEMENT (FLÈCHES) ---
+        exchangeIcon.addEventListener("click", () => {
+            // Échanger les textes
+            let tempText = fromText.value;
+            fromText.value = toText.value;
+            toText.value = tempText;
+
+            // Échanger les langues sélectionnées
+            let tempLang = selectTag[0].value;
+            selectTag[0].value = selectTag[1].value;
+            selectTag[1].value = tempLang;
+
+            // Relancer la traduction pour ajuster si besoin
+            translate();
+        });
+
+        // Boutons Copier
+        document.querySelector("#copy-from").addEventListener("click", () => navigator.clipboard.writeText(fromText.value));
+        document.querySelector("#copy-to").addEventListener("click", () => navigator.clipboard.writeText(toText.value));
+
+        // Boutons Audio
+        document.querySelector("#speak-from").addEventListener("click", () => {
+            let utterance = new SpeechSynthesisUtterance(fromText.value);
+            utterance.lang = selectTag[0].value;
+            speechSynthesis.speak(utterance);
+        });
+
+        document.querySelector("#speak-to").addEventListener("click", () => {
+            let utterance = new SpeechSynthesisUtterance(toText.value);
+            utterance.lang = selectTag[1].value;
+            speechSynthesis.speak(utterance);
+        });
+    </script>
+</body>
+</html>
